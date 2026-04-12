@@ -1,0 +1,28 @@
+id: "toolpack://cloud/terraform"
+version: "1.0.0"
+description: "Terraform IaC — init, plan, apply, destroy, state"
+tools:
+  - id: "tool://tf_init"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+  - id: "tool://tf_plan"
+    adapter_class: cli
+    timeout: 300
+    output_normalization: text
+  - id: "tool://tf_apply"
+    adapter_class: cli
+    timeout: 600
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://tf_validate"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+  - id: "tool://tf_state"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

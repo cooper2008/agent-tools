@@ -1,0 +1,11 @@
+id: "toolpack://docs/typedoc"
+version: "1.0.0"
+description: "TypeDoc documentation generator for TypeScript"
+tools:
+  - id: "tool://typedoc_generate"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

@@ -1,0 +1,14 @@
+id: "toolpack://core/shell"
+version: "1.0.0"
+description: "Core shell command execution"
+tools:
+  - id: "tool://shell_exec"
+    adapter_class: cli
+    timeout: 60
+    retries: 0
+    output_normalization: text
+    audit_logging: true
+    sandbox: false
+default_policy:
+  sandbox: false
+  auth_mode: none

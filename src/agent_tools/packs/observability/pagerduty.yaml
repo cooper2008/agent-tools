@@ -1,0 +1,26 @@
+id: "toolpack://observability/pagerduty"
+version: "1.0.0"
+description: "PagerDuty incident management — create, acknowledge, resolve"
+setup_instructions: "Set PAGERDUTY_API_TOKEN env var"
+tools:
+  - id: "tool://pd_create_incident"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+    audit_logging: true
+  - id: "tool://pd_list_incidents"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+  - id: "tool://pd_acknowledge"
+    adapter_class: http_api
+    timeout: 10
+    output_normalization: json
+  - id: "tool://pd_resolve"
+    adapter_class: http_api
+    timeout: 10
+    output_normalization: json
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:PAGERDUTY_API_TOKEN"

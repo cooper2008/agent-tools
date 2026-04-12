@@ -1,0 +1,15 @@
+id: "toolpack://docs/sphinx"
+version: "1.0.0"
+description: "Sphinx documentation generator for Python"
+tools:
+  - id: "tool://sphinx_build"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+  - id: "tool://sphinx_apidoc"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

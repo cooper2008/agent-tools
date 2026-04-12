@@ -1,0 +1,29 @@
+id: "toolpack://cloud/aws"
+version: "1.0.0"
+description: "AWS CLI — S3, ECS, Lambda, IAM, CloudFormation"
+setup_instructions: "Configure AWS CLI (aws configure) or set AWS_PROFILE"
+tools:
+  - id: "tool://aws_s3"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+  - id: "tool://aws_ecs"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+  - id: "tool://aws_lambda"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+  - id: "tool://aws_cloudformation"
+    adapter_class: cli
+    timeout: 300
+    output_normalization: text
+  - id: "tool://aws_iam"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: env_var
+  credential_source: "env:AWS_PROFILE"

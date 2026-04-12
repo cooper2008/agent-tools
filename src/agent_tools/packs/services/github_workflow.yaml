@@ -1,0 +1,26 @@
+id: "toolpack://services/github_workflow"
+version: "1.0.0"
+description: "GitHub Actions workflow management — trigger, list, view, cancel runs"
+setup_instructions: "Install gh CLI (brew install gh), authenticate with: gh auth login"
+tools:
+  - id: "tool://gh_workflow_run"
+    adapter_class: cli
+    timeout: 30
+    audit_logging: true
+  - id: "tool://gh_workflow_list"
+    adapter_class: cli
+    timeout: 15
+  - id: "tool://gh_run_view"
+    adapter_class: cli
+    timeout: 15
+  - id: "tool://gh_run_cancel"
+    adapter_class: cli
+    timeout: 10
+    audit_logging: true
+  - id: "tool://gh_actions_cache"
+    adapter_class: cli
+    timeout: 15
+default_policy:
+  sandbox: false
+  auth_mode: env_var
+  credential_source: "env:GITHUB_TOKEN"

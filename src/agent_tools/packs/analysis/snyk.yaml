@@ -1,0 +1,22 @@
+id: "toolpack://analysis/snyk"
+version: "1.0.0"
+description: "Snyk vulnerability scanning for dependencies and containers"
+setup_instructions: "Set SNYK_TOKEN env var, install snyk CLI"
+tools:
+  - id: "tool://snyk_test"
+    adapter_class: cli
+    timeout: 120
+    retries: 1
+    output_normalization: text
+  - id: "tool://snyk_monitor"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+  - id: "tool://snyk_container_test"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:SNYK_TOKEN"

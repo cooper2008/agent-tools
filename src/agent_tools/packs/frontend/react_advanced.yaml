@@ -1,0 +1,19 @@
+id: "toolpack://frontend/react_advanced"
+version: "1.0.0"
+description: "Next.js and React build/test tools"
+tools:
+  - id: "tool://next_build"
+    adapter_class: cli
+    timeout: 180
+  - id: "tool://next_dev"
+    adapter_class: cli
+    timeout: 10
+  - id: "tool://cra_test"
+    adapter_class: cli
+    timeout: 120
+  - id: "tool://react_scripts_build"
+    adapter_class: cli
+    timeout: 180
+default_policy:
+  sandbox: false
+  auth_mode: none

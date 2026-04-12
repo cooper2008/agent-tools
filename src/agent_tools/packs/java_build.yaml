@@ -1,0 +1,24 @@
+id: "toolpack://java_build"
+version: "1.0.0"
+tools:
+  - id: "tool://maven"
+    adapter_class: cli
+    timeout: 300
+    retries: 1
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://gradle"
+    adapter_class: cli
+    timeout: 300
+    retries: 1
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://checkstyle"
+    adapter_class: cli
+    timeout: 60
+    retries: 0
+    output_normalization: text
+    audit_logging: true
+default_policy:
+  sandbox: false
+  auth_mode: none

@@ -1,0 +1,37 @@
+id: "toolpack://react"
+version: "1.0.0"
+description: "React/TypeScript frontend development tools"
+tools:
+  - id: "tool://npm_install"
+    adapter_class: cli
+    timeout: 120
+    retries: 2
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://npm_run_build"
+    adapter_class: cli
+    timeout: 120
+    retries: 0
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://npm_run_test"
+    adapter_class: cli
+    timeout: 120
+    retries: 1
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://tsc_check"
+    adapter_class: cli
+    timeout: 60
+    retries: 0
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://eslint_check"
+    adapter_class: cli
+    timeout: 30
+    retries: 0
+    output_normalization: text
+    audit_logging: true
+default_policy:
+  sandbox: false
+  auth_mode: none

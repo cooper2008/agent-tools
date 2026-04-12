@@ -1,0 +1,13 @@
+id: "toolpack://frontend/material_ui"
+version: "1.0.0"
+description: "Material UI / MUI component development and theming"
+tools:
+  - id: "tool://mui_storybook"
+    adapter_class: cli
+    timeout: 120
+  - id: "tool://mui_theme_check"
+    adapter_class: cli
+    timeout: 30
+default_policy:
+  sandbox: false
+  auth_mode: none

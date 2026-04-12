@@ -1,0 +1,33 @@
+id: "toolpack://services/jira"
+version: "1.0.0"
+description: "Jira issue tracking — create, search, transition, comment"
+setup_instructions: "Set JIRA_BASE_URL (e.g. https://myorg.atlassian.net), JIRA_EMAIL, and JIRA_API_TOKEN env vars"
+tools:
+  - id: "tool://jira_create_issue"
+    adapter_class: http_api
+    timeout: 15
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+  - id: "tool://jira_search"
+    adapter_class: http_api
+    timeout: 15
+    retries: 0
+    output_normalization: json
+    audit_logging: true
+  - id: "tool://jira_transition"
+    adapter_class: http_api
+    timeout: 10
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+  - id: "tool://jira_comment"
+    adapter_class: http_api
+    timeout: 10
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:JIRA_API_TOKEN"

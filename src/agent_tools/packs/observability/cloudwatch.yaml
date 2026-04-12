@@ -1,0 +1,21 @@
+id: "toolpack://observability/cloudwatch"
+version: "1.0.0"
+description: "AWS CloudWatch — query logs, get metrics, list alarms"
+setup_instructions: "Configure AWS CLI credentials (aws configure)"
+tools:
+  - id: "tool://cw_query_logs"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+  - id: "tool://cw_get_metrics"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+  - id: "tool://cw_list_alarms"
+    adapter_class: cli
+    timeout: 15
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: env_var
+  credential_source: "env:AWS_PROFILE"

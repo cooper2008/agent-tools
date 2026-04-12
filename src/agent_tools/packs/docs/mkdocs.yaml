@@ -1,0 +1,15 @@
+id: "toolpack://docs/mkdocs"
+version: "1.0.0"
+description: "MkDocs static site documentation"
+tools:
+  - id: "tool://mkdocs_build"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+  - id: "tool://mkdocs_serve"
+    adapter_class: cli
+    timeout: 10
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

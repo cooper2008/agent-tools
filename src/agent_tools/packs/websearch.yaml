@@ -1,0 +1,15 @@
+id: "toolpack://websearch"
+version: "1.0.0"
+description: "Web search and documentation lookup"
+tools:
+  - id: "tool://web_search"
+    adapter_class: mcp
+    timeout: 30
+    output_normalization: text
+  - id: "tool://fetch_url"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

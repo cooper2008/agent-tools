@@ -1,0 +1,30 @@
+id: "toolpack://browser"
+version: "1.0.0"
+tools:
+  - id: "tool://playwright_navigate"
+    adapter_class: cli
+    timeout: 30
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+  - id: "tool://playwright_screenshot"
+    adapter_class: cli
+    timeout: 15
+    retries: 1
+    output_normalization: artifact
+    audit_logging: true
+  - id: "tool://playwright_click"
+    adapter_class: cli
+    timeout: 10
+    retries: 1
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://playwright_evaluate"
+    adapter_class: cli
+    timeout: 15
+    retries: 0
+    output_normalization: json
+    audit_logging: true
+default_policy:
+  sandbox: true
+  auth_mode: none

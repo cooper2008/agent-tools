@@ -1,0 +1,15 @@
+id: "toolpack://frontend/storybook"
+version: "1.0.0"
+description: "Storybook component development and testing"
+tools:
+  - id: "tool://storybook_build"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+  - id: "tool://storybook_test"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

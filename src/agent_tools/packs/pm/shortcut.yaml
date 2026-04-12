@@ -1,0 +1,17 @@
+id: "toolpack://pm/shortcut"
+version: "1.0.0"
+description: "Shortcut (formerly Clubhouse) project management"
+setup_instructions: "Set SHORTCUT_API_TOKEN env var"
+tools:
+  - id: "tool://shortcut_create_story"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+  - id: "tool://shortcut_search"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:SHORTCUT_API_TOKEN"

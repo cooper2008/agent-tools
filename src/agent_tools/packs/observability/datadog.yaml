@@ -1,0 +1,21 @@
+id: "toolpack://observability/datadog"
+version: "1.0.0"
+description: "Datadog monitoring — query metrics, list monitors, get events"
+setup_instructions: "Set DD_API_KEY and DD_APP_KEY env vars"
+tools:
+  - id: "tool://dd_query_metrics"
+    adapter_class: http_api
+    timeout: 30
+    output_normalization: json
+  - id: "tool://dd_list_monitors"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+  - id: "tool://dd_get_events"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:DD_API_KEY"

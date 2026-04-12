@@ -1,0 +1,16 @@
+id: "toolpack://frontend/playwright"
+version: "1.0.0"
+description: "Playwright E2E browser testing"
+tools:
+  - id: "tool://playwright_test"
+    adapter_class: cli
+    timeout: 300
+    retries: 1
+    output_normalization: text
+  - id: "tool://playwright_codegen"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

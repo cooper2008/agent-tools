@@ -1,0 +1,19 @@
+id: "toolpack://frontend/vite"
+version: "1.0.0"
+description: "Vite dev server, build, and preview tools"
+tools:
+  - id: "tool://vite_dev"
+    adapter_class: cli
+    timeout: 10
+    output_normalization: text
+  - id: "tool://vite_build"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+  - id: "tool://vite_preview"
+    adapter_class: cli
+    timeout: 10
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

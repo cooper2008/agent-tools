@@ -1,0 +1,27 @@
+id: "toolpack://github_pr"
+version: "1.0.0"
+tools:
+  - id: "tool://gh_pr_create"
+    adapter_class: cli
+    timeout: 30
+    retries: 2
+    output_normalization: json
+    audit_logging: true
+    credential_source: "env:GITHUB_TOKEN"
+  - id: "tool://gh_pr_review"
+    adapter_class: cli
+    timeout: 30
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+    credential_source: "env:GITHUB_TOKEN"
+  - id: "tool://gh_issue"
+    adapter_class: cli
+    timeout: 30
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+    credential_source: "env:GITHUB_TOKEN"
+default_policy:
+  sandbox: false
+  auth_mode: env_var

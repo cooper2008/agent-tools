@@ -1,0 +1,21 @@
+id: "toolpack://services/slack"
+version: "1.0.0"
+description: "Slack messaging — send messages, create channels"
+setup_instructions: "Set SLACK_BOT_TOKEN env var (xoxb-...)"
+tools:
+  - id: "tool://slack_send_message"
+    adapter_class: http_api
+    timeout: 10
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+  - id: "tool://slack_create_channel"
+    adapter_class: http_api
+    timeout: 10
+    retries: 1
+    output_normalization: json
+    audit_logging: true
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:SLACK_BOT_TOKEN"

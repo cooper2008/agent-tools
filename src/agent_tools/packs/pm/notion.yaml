@@ -1,0 +1,21 @@
+id: "toolpack://pm/notion"
+version: "1.0.0"
+description: "Notion workspace — create pages, query databases, update blocks"
+setup_instructions: "Set NOTION_API_TOKEN env var"
+tools:
+  - id: "tool://notion_create_page"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+  - id: "tool://notion_query_db"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+  - id: "tool://notion_update_block"
+    adapter_class: http_api
+    timeout: 10
+    output_normalization: json
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:NOTION_API_TOKEN"

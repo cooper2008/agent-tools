@@ -1,0 +1,34 @@
+id: "toolpack://cloud/aws_advanced"
+version: "1.0.0"
+description: "Additional AWS services — SSM, Secrets Manager, ECR, SQS, SNS, DynamoDB, RDS, Route53"
+setup_instructions: "Configure AWS CLI (aws configure) or set AWS_PROFILE"
+tools:
+  - id: "tool://aws_ssm"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://aws_secrets"
+    adapter_class: cli
+    timeout: 30
+    audit_logging: true
+  - id: "tool://aws_ecr"
+    adapter_class: cli
+    timeout: 60
+  - id: "tool://aws_sqs"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://aws_sns"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://aws_dynamodb"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://aws_rds"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://aws_route53"
+    adapter_class: cli
+    timeout: 30
+default_policy:
+  sandbox: false
+  auth_mode: env_var
+  credential_source: "env:AWS_PROFILE"

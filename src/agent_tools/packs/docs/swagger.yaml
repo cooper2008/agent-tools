@@ -1,0 +1,15 @@
+id: "toolpack://docs/swagger"
+version: "1.0.0"
+description: "OpenAPI/Swagger doc generation and validation"
+tools:
+  - id: "tool://swagger_generate"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+  - id: "tool://swagger_validate"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+default_policy:
+  sandbox: false
+  auth_mode: none

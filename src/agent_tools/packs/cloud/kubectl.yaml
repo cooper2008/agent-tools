@@ -1,0 +1,30 @@
+id: "toolpack://cloud/kubectl"
+version: "1.0.0"
+description: "Kubernetes kubectl — apply, get, describe, logs, rollout"
+tools:
+  - id: "tool://kubectl_apply"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+    audit_logging: true
+  - id: "tool://kubectl_get"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+  - id: "tool://kubectl_describe"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+  - id: "tool://kubectl_logs"
+    adapter_class: cli
+    timeout: 30
+    output_normalization: text
+  - id: "tool://kubectl_rollout"
+    adapter_class: cli
+    timeout: 120
+    output_normalization: text
+    audit_logging: true
+default_policy:
+  sandbox: false
+  auth_mode: env_var
+  credential_source: "env:KUBECONFIG"

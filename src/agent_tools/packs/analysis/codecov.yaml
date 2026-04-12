@@ -1,0 +1,17 @@
+id: "toolpack://analysis/codecov"
+version: "1.0.0"
+description: "Codecov coverage reporting"
+setup_instructions: "Set CODECOV_TOKEN env var"
+tools:
+  - id: "tool://codecov_upload"
+    adapter_class: cli
+    timeout: 60
+    output_normalization: text
+  - id: "tool://codecov_get_report"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:CODECOV_TOKEN"

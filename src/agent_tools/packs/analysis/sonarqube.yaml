@@ -1,0 +1,17 @@
+id: "toolpack://analysis/sonarqube"
+version: "1.0.0"
+description: "SonarQube code quality analysis"
+setup_instructions: "Set SONAR_TOKEN and SONAR_HOST_URL env vars"
+tools:
+  - id: "tool://sonar_scan"
+    adapter_class: cli
+    timeout: 300
+    output_normalization: text
+  - id: "tool://sonar_get_issues"
+    adapter_class: http_api
+    timeout: 15
+    output_normalization: json
+default_policy:
+  sandbox: false
+  auth_mode: api_key
+  credential_source: "env:SONAR_TOKEN"

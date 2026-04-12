@@ -1,0 +1,24 @@
+id: "toolpack://typescript_advanced"
+version: "1.0.0"
+description: "Advanced TypeScript tooling — pnpm, tsx, prettier, vitest"
+tools:
+  - id: "tool://pnpm_install"
+    adapter_class: cli
+    timeout: 120
+    retries: 1
+  - id: "tool://pnpm_run"
+    adapter_class: cli
+    timeout: 120
+  - id: "tool://tsx_run"
+    adapter_class: cli
+    timeout: 60
+  - id: "tool://prettier_format"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://vitest_run"
+    adapter_class: cli
+    timeout: 120
+    retries: 1
+default_policy:
+  sandbox: false
+  auth_mode: none

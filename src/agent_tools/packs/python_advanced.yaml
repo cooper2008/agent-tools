@@ -1,0 +1,30 @@
+id: "toolpack://python_advanced"
+version: "1.0.0"
+description: "Advanced Python tooling — poetry, pip-compile, black, isort, coverage, REPL"
+tools:
+  - id: "tool://poetry_install"
+    adapter_class: cli
+    timeout: 120
+    retries: 1
+  - id: "tool://poetry_add"
+    adapter_class: cli
+    timeout: 60
+  - id: "tool://pip_compile"
+    adapter_class: cli
+    timeout: 60
+  - id: "tool://black_format"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://isort_fix"
+    adapter_class: cli
+    timeout: 30
+  - id: "tool://pytest_cov"
+    adapter_class: cli
+    timeout: 180
+    retries: 1
+  - id: "tool://python_repl"
+    adapter_class: cli
+    timeout: 30
+default_policy:
+  sandbox: false
+  auth_mode: none

@@ -1,0 +1,13 @@
+id: "toolpack://fastapi_advanced"
+version: "1.0.0"
+description: "Advanced FastAPI tooling — server health, OpenAPI export"
+tools:
+  - id: "tool://uvicorn_check"
+    adapter_class: cli
+    timeout: 10
+  - id: "tool://fastapi_openapi_export"
+    adapter_class: cli
+    timeout: 15
+default_policy:
+  sandbox: false
+  auth_mode: none

@@ -1,0 +1,25 @@
+id: "toolpack://core/search"
+version: "1.0.0"
+description: "Code and file search tools"
+tools:
+  - id: "tool://search_code"
+    adapter_class: cli
+    timeout: 30
+    retries: 0
+    output_normalization: text
+    audit_logging: false
+  - id: "tool://search_files"
+    adapter_class: cli
+    timeout: 30
+    retries: 0
+    output_normalization: text
+    audit_logging: false
+  - id: "tool://list_dir"
+    adapter_class: cli
+    timeout: 10
+    retries: 0
+    output_normalization: text
+    audit_logging: false
+default_policy:
+  sandbox: false
+  auth_mode: none
