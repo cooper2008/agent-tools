@@ -1,0 +1,30 @@
+id: "toolpack://core/runbook_retrieval"
+provides: [knowledge_retrieval, runbook_exec]
+action_type: knowledge_retrieval
+cost_hint: low
+typical_use_case: [investigation, incident_response, execution, knowledge_retrieval]
+version: "1.0.0"
+description: "RAG-style retrieval over domain runbooks (context/runbooks/*.md) — search by free-text query, load by id, match by trigger tags. Backed by harness.core.runbook_loader."
+setup_instructions: "No setup needed — reads context/runbooks/*.md in the active domain. Requires B7's RunbookLibrary from shadow-gentcore harness."
+tools:
+  - id: "tool://runbook_search"
+    adapter_class: cli
+    timeout: 10
+    retries: 0
+    output_normalization: json
+    audit_logging: false
+  - id: "tool://runbook_load"
+    adapter_class: cli
+    timeout: 5
+    retries: 0
+    output_normalization: json
+    audit_logging: false
+  - id: "tool://runbook_match_triggers"
+    adapter_class: cli
+    timeout: 5
+    retries: 0
+    output_normalization: json
+    audit_logging: false
+default_policy:
+  sandbox: false
+  auth_mode: none
