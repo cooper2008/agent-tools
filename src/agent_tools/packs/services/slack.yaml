@@ -15,7 +15,14 @@ tools:
     retries: 1
     output_normalization: json
     audit_logging: true
+# Credential declarations — auto-propagated by CredentialRegistry to any
+# agent that declares a slack_* tool.
+credentials:
+  - name: SLACK_BOT_TOKEN
+    purpose: "Bot OAuth token (xoxb-...) — create at api.slack.com/apps, add Bot Token Scopes"
+    required: true
+
 default_policy:
   sandbox: false
   auth_mode: api_key
-  credential_source: "env:SLACK_BOT_TOKEN"
+  credential_source: "env:SLACK_BOT_TOKEN"   # legacy alias — superseded by `credentials:` above

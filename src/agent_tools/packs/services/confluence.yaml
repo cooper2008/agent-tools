@@ -21,7 +21,20 @@ tools:
     retries: 0
     output_normalization: json
     audit_logging: true
+# Credential declarations — auto-propagated by CredentialRegistry to any
+# agent that declares a confluence_* tool.
+credentials:
+  - name: CONFLUENCE_BASE_URL
+    purpose: "Your Atlassian Cloud URL, e.g. https://acme.atlassian.net/wiki"
+    required: true
+  - name: CONFLUENCE_EMAIL
+    purpose: "Account email used for API auth"
+    required: true
+  - name: CONFLUENCE_API_TOKEN
+    purpose: "API token — generate at id.atlassian.com/manage-profile/security/api-tokens"
+    required: true
+
 default_policy:
   sandbox: false
   auth_mode: api_key
-  credential_source: "env:CONFLUENCE_API_TOKEN"
+  credential_source: "env:CONFLUENCE_API_TOKEN"   # legacy alias — superseded by `credentials:` above

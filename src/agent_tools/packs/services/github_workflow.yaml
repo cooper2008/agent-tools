@@ -20,7 +20,14 @@ tools:
   - id: "tool://gh_actions_cache"
     adapter_class: cli
     timeout: 15
+# Credential declarations — auto-propagated by CredentialRegistry to any
+# agent that declares a gh_workflow_* or gh_run_* tool.
+credentials:
+  - name: GITHUB_TOKEN
+    purpose: "Personal access token or GitHub App token — needs workflow scope. Generate at github.com/settings/tokens"
+    required: true
+
 default_policy:
   sandbox: false
   auth_mode: env_var
-  credential_source: "env:GITHUB_TOKEN"
+  credential_source: "env:GITHUB_TOKEN"   # legacy alias — superseded by `credentials:` above

@@ -33,7 +33,14 @@ tools:
     retries: 0
     output_normalization: text
     audit_logging: true
+# Credential declarations — auto-propagated by CredentialRegistry to any
+# agent that declares a gh_* tool.
+credentials:
+  - name: GITHUB_TOKEN
+    purpose: "Personal access token or GitHub App token — scopes: repo, issues, pull_requests. Generate at github.com/settings/tokens"
+    required: true
+
 default_policy:
   sandbox: false
   auth_mode: env_var
-  credential_source: "env:GITHUB_TOKEN"
+  credential_source: "env:GITHUB_TOKEN"   # legacy alias — superseded by `credentials:` above
