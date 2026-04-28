@@ -134,3 +134,15 @@ class TestToolResolver:
     def test_resolve_tool_missing_returns_none(self, tmp_path: Path) -> None:
         resolver = ToolResolver(pack_dirs=[tmp_path])
         assert resolver.resolve_tool("tool://no_such_thing") is None
+
+    def test_resolve_tool_records_diagnostic_for_malformed_standalone_yaml(self, tmp_path: Path) -> None:
+        (tmp_path / "broken.yaml").write_text("id: 123\nadapter_class: missing\n", encoding="utf-8")
+        resolver = ToolResolver(pack_dirs=[tmp_path])
+
+        assert resolver.resolve_tool("tool://broken") is None
+
+        assert resolver.diagnostics
+        diagnostic = resolver.diagnostics[0]
+        assert diagnostic["uri"] == "tool://broken"
+        assert diagnostic["path"].endswith("broken.yaml")
+        assert "missing" in diagnostic["error"]

@@ -23,6 +23,7 @@ class ToolResolver:
         self._pack_dirs: list[Path] = [Path(d) for d in (pack_dirs or [])]
         self._tool_cache: dict[str, ToolManifest] = {}
         self._pack_cache: dict[str, ToolPackManifest] = {}
+        self.diagnostics: list[dict[str, str]] = []
 
     def add_pack_dir(self, path: str | Path) -> None:
         """Add a directory to search for tool pack YAML files."""
@@ -49,8 +50,8 @@ class ToolResolver:
                     manifest = ToolManifest(**data)
                     self._tool_cache[uri] = manifest
                     return manifest
-                except Exception:
-                    pass
+                except Exception as exc:
+                    self._record_diagnostic(uri, standalone, exc)
 
             # 2. Scan all pack YAMLs (including subdirs) for an inline tools list
             for yaml_path in pack_dir.rglob("*.yaml"):
@@ -62,8 +63,8 @@ class ToolResolver:
                             manifest = ToolManifest(**tool_data)
                             self._tool_cache[uri] = manifest
                             return manifest
-                except Exception:
-                    pass
+                except Exception as exc:
+                    self._record_diagnostic(uri, yaml_path, exc)
 
         return None
 
@@ -76,14 +77,17 @@ class ToolResolver:
         for pack_dir in self._pack_dirs:
             yaml_path = pack_dir / f"{pack_id}.yaml"
             if yaml_path.exists():
-                data = yaml.safe_load(yaml_path.read_text(encoding="utf-8")) or {}
-                # Normalise inline tool dicts → list of URI strings
-                tools_raw = data.get("tools", [])
-                if tools_raw and isinstance(tools_raw[0], dict):
-                    data = {**data, "tools": [t.get("id", "") for t in tools_raw]}
-                pack = ToolPackManifest(**data)
-                self._pack_cache[uri] = pack
-                return pack
+                try:
+                    data = yaml.safe_load(yaml_path.read_text(encoding="utf-8")) or {}
+                    # Normalise inline tool dicts → list of URI strings
+                    tools_raw = data.get("tools", [])
+                    if tools_raw and isinstance(tools_raw[0], dict):
+                        data = {**data, "tools": [t.get("id", "") for t in tools_raw]}
+                    pack = ToolPackManifest(**data)
+                    self._pack_cache[uri] = pack
+                    return pack
+                except Exception as exc:
+                    self._record_diagnostic(uri, yaml_path, exc)
 
         return None
 
@@ -103,3 +107,10 @@ class ToolResolver:
         """Return list of URIs that could not be resolved."""
         resolved = self.resolve_all(uris)
         return [uri for uri, manifest in resolved.items() if manifest is None]
+
+    def _record_diagnostic(self, uri: str, path: Path, error: Exception) -> None:
+        self.diagnostics.append({
+            "uri": uri,
+            "path": str(path),
+            "error": str(error),
+        })

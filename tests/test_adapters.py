@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+import sys
+import tempfile
 from typing import Any
 
 import httpx
@@ -17,7 +20,7 @@ from agent_tools.adapters.http_api_adapter import HTTPAPIToolAdapter
 
 
 def _make_cli_manifest(**overrides: Any) -> ToolManifest:
-    defaults = {
+    defaults: dict[str, Any] = {
         "id": "tool://echo",
         "adapter_class": AdapterClass.CLI,
         "timeout": 10,
@@ -27,7 +30,7 @@ def _make_cli_manifest(**overrides: Any) -> ToolManifest:
 
 
 def _make_mcp_manifest(**overrides: Any) -> ToolManifest:
-    defaults = {
+    defaults: dict[str, Any] = {
         "id": "tool://mcp_test",
         "adapter_class": AdapterClass.MCP,
         "timeout": 10,
@@ -37,7 +40,7 @@ def _make_mcp_manifest(**overrides: Any) -> ToolManifest:
 
 
 def _make_http_manifest(**overrides: Any) -> ToolManifest:
-    defaults = {
+    defaults: dict[str, Any] = {
         "id": "tool://http_test",
         "adapter_class": AdapterClass.HTTP_API,
         "timeout": 10,
@@ -111,8 +114,9 @@ class TestMCPToolAdapter:
         await adapter.connect("ws://localhost:9999")
         result = await adapter.invoke("some_tool", {"arg": "val"})
         assert result["tool_name"] == "some_tool"
-        assert result["success"] is True
+        assert result["success"] is False
         assert result["transport"] == "remote"
+        assert "not implemented" in result["error"]
 
     @pytest.mark.asyncio
     async def test_disconnect_clears_state(self) -> None:
@@ -139,12 +143,10 @@ class TestMCPToolAdapter:
             "    sys.stdout.write(json.dumps(resp) + '\\n')\n"
             "    sys.stdout.flush()\n"
         )
-        import tempfile, os
         with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False) as f:
             f.write(echo_script)
             script_path = f.name
         try:
-            import sys
             adapter = MCPToolAdapter(_make_mcp_manifest())
             await adapter.connect(f"stdio://{sys.executable} {script_path}")
             assert adapter._connected is True
