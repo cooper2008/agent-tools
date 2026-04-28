@@ -88,13 +88,14 @@ class MCPToolAdapter:
         if self._proc is not None:
             return await self._invoke_stdio(tool_name, arguments or {})
 
-        # Remote transport stub — return a structured placeholder
+        # Remote transport is not implemented yet; fail explicitly rather than
+        # reporting a false successful tool call.
         return {
             "tool_id": self.manifest.id,
             "tool_name": tool_name,
             "arguments": arguments or {},
-            "success": True,
-            "result": None,
+            "success": False,
+            "error": "Remote MCP transport is not implemented",
             "transport": "remote",
             "server_uri": self._server_uri,
         }
@@ -142,13 +143,14 @@ class MCPToolAdapter:
         line = await self._proc.stdout.readline()
         if not line:
             return {"error": "Empty response from MCP server"}
-        return json.loads(line.decode().strip())
+        return dict(json.loads(line.decode().strip()))
 
     async def disconnect(self) -> None:
         """Disconnect from the MCP server."""
         if self._proc is not None:
             try:
-                self._proc.stdin.close()
+                if self._proc.stdin is not None:
+                    self._proc.stdin.close()
                 await self._proc.wait()
             except Exception:
                 pass
